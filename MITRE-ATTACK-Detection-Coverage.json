@@ -1,0 +1,174 @@
+{
+	"name": "AWS Cloud Security - Detection Coverage",
+	"versions": {
+		"attack": "20",
+		"navigator": "5.3.2",
+		"layer": "4.5"
+	},
+	"domain": "enterprise-attack",
+	"description": "MITRE ATT&CK detection coverage for an AWS Cloud Security Monitoring and Incident Investigation project using CloudTrail, VPC Flow Logs, CloudWatch, Splunk SIEM, and Jira. Includes seven detection rules, controlled security testing, observed network activity, and evidence-based technique mapping.",
+	"filters": {
+		"platforms": [
+			"Windows",
+			"IaaS",
+			"Linux",
+			"macOS",
+			"SaaS",
+			"ESXi",
+			"Network Devices",
+			"PRE",
+			"Containers",
+			"Office Suite",
+			"Identity Provider"
+		]
+	},
+	"sorting": 0,
+	"layout": {
+		"layout": "side",
+		"aggregateFunction": "average",
+		"showID": true,
+		"showName": true,
+		"showAggregateScores": false,
+		"countUnscored": false,
+		"expandedSubtechniques": "none"
+	},
+	"hideDisabled": false,
+	"techniques": [
+		{
+			"techniqueID": "T1595",
+			"tactic": "reconnaissance",
+			"color": "#ffdd33",
+			"comment": "Detection IDs: DET-005A, DET-005B, DET-005C\nDetection Names: Telnet Probing, SSH Probing and Port Scanning Detection\nData Source: AWS VPC Flow Logs\nSIEM: Splunk Enterprise\nMITRE Technique: T1595 - Active Scanning\nTactic: Reconnaissance\nObserved Activity: Repeated rejected network connections targeting TCP ports 23 and 22.\nValidation: Telnet and SSH probing detections verified using observed external network activity. Port scanning evidence verification pending.\nCoverage: Partial\nJira Incident: AWSSEC-5\nLimitation: Rejected network traffic indicates possible reconnaissance but does not establish successful intrusion.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1098",
+			"tactic": "persistence",
+			"color": "",
+			"comment": "",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1098",
+			"tactic": "privilege-escalation",
+			"color": "",
+			"comment": "",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1098.003",
+			"tactic": "persistence",
+			"color": "#ffdd33",
+			"comment": "Detection ID: DET-002\nDetection Name: IAM Permission Change Detection\nData Source: AWS CloudTrail\nSIEM: Splunk Enterprise\nMITRE Technique: T1098.003 - Additional Cloud Roles\nTactics: Persistence and Privilege Escalation\nObserved Events: AttachUserPolicy, CreatePolicy, CreatePolicyVersion.\nValidation: Detection and scheduled alert verified through authorized IAM activity.\nCoverage: Partial\nJira Incident: AWSSEC-2\nLimitation: IAM permission changes alone do not establish malicious privilege escalation or persistence.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1098.003",
+			"tactic": "privilege-escalation",
+			"color": "#ffdd33",
+			"comment": "Detection ID: DET-002\nDetection Name: IAM Permission Change Detection\nData Source: AWS CloudTrail\nSIEM: Splunk Enterprise\nMITRE Technique: T1098.003 - Additional Cloud Roles\nTactics: Persistence and Privilege Escalation\nObserved Events: AttachUserPolicy, CreatePolicy, CreatePolicyVersion.\nValidation: Detection and scheduled alert verified through authorized IAM activity.\nCoverage: Partial\nJira Incident: AWSSEC-2\nLimitation: IAM permission changes alone do not establish malicious privilege escalation or persistence.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1110",
+			"tactic": "credential-access",
+			"color": "#ffdd33",
+			"comment": "Detection ID: DET-001\nDetection Name: AWS Failed Login Detection\nData Source: AWS CloudTrail\nSIEM: Splunk Enterprise\nMITRE Technique: T1110 - Brute Force\nTactic: Credential Access\nValidation: Failed login detection and scheduled alert verified through authorized testing.\nCoverage: Partial\nJira Incident: AWSSEC-1\nLimitation: Failed login events alone do not confirm a brute-force attack.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1136",
+			"tactic": "persistence",
+			"color": "",
+			"comment": "",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1136.003",
+			"tactic": "persistence",
+			"color": "#ffdd33",
+			"comment": "Detection ID: DET-003\nDetection Name: Unauthorized API Detection\nData Source: AWS CloudTrail\nSIEM: Splunk Enterprise\nMITRE Technique: T1136.003 - Cloud Account\nTactic: Persistence\nObserved Event: CreateUser\nResult: AccessDenied\nValidation: Detection and scheduled alert verified through authorized IAM access-control testing.\nCoverage: Partial\nJira Incident: AWSSEC-3\nLimitation: Account creation was denied. No successful account creation or malicious persistence was established.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1046",
+			"tactic": "discovery",
+			"color": "#999999",
+			"comment": "Detection ID: DET-005C\nDetection Name: Port Scanning Detection\nData Source: AWS VPC Flow Logs\nSIEM: Splunk Enterprise\nMITRE Technique: T1046 - Network Service Discovery\nTactic: Discovery\nCoverage: Not Assessed\nValidation Status: Pending\nRelated Jira Incident: AWSSEC-5\nLimitation: External network probing is mapped to T1595. Additional evidence of network service discovery is required to validate T1046 coverage.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		},
+		{
+			"techniqueID": "T1686",
+			"tactic": "defense-impairment",
+			"color": "",
+			"comment": "",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": true
+		},
+		{
+			"techniqueID": "T1686.001",
+			"tactic": "defense-impairment",
+			"color": "#ffdd33",
+			"comment": "Detection ID: DET-004\nDetection Name: Security Group Change Detection\nData Source: AWS CloudTrail\nSIEM: Splunk Enterprise\nMITRE Technique: T1686.001 - Cloud Firewall\nTactic: Defense Impairment\nObserved Event: AuthorizeSecurityGroupIngress\nValidation: Security group modification detection and scheduled alert verified.\nInvestigation Result: Authorized SSH inbound rule restricted to a trusted IP address (/32).\nCoverage: Partial\nJira Incident: AWSSEC-4\nLimitation: Authorized firewall modification does not establish malicious defense impairment.",
+			"enabled": true,
+			"metadata": [],
+			"links": [],
+			"showSubtechniques": false
+		}
+	],
+	"gradient": {
+		"colors": [
+			"#ff6666ff",
+			"#ffe766ff",
+			"#8ec843ff"
+		],
+		"minValue": 0,
+		"maxValue": 100
+	},
+	"legendItems": [
+		{
+			"color": "#ffdd33",
+			"label": "Partial Coverage"
+		},
+		{
+			"color": "#999999",
+			"label": "Not Assessed"
+		}
+	],
+	"metadata": [],
+	"links": [],
+	"showTacticRowBackground": false,
+	"tacticRowBackground": "#dddddd",
+	"selectTechniquesAcrossTactics": true,
+	"selectSubtechniquesWithParent": false,
+	"selectVisibleTechniques": false
+}
