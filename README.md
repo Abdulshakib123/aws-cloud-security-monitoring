@@ -125,7 +125,20 @@ Authorized lab activities were distinguished from observed external network acti
 MITRE ATT&CK Navigator was used to visualize partial detection coverage.
 
 Technique mappings represent potential adversary behaviors and do not independently establish malicious activity or successful compromise.
+### MITRE ATT&CK Navigator - Detection Coverage
 
+![MITRE ATT&CK Detection Coverage](MITRE-ATTACK-Detection-Coverage.svg)
+
+**Coverage Legend:**
+
+- Yellow: Partial Coverage
+- Grey: Not Assessed
+
+**Coverage Resources:**
+
+- [Detailed MITRE ATT&CK Mapping](MITRE-ATTACK-Mapping.md)
+- [ATT&CK Navigator JSON Layer](MITRE-ATTACK-Detection-Coverage.json)
+- [Full Detection Coverage Matrix](MITRE-ATTACK-Detection-Coverage.svg)
 ## Attack Simulation and Validation
 
 Controlled security events were generated within an authorized AWS lab environment.
