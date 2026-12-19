@@ -199,3 +199,49 @@ Aspiring SOC Analyst | Cloud Security Enthusiast
 ---
 
 This project is intended for educational purposes and practical cybersecurity skill development.
+
+---
+
+## Project Evidence and Screenshots
+
+The following evidence documents the implementation,
+security monitoring, detection validation, incident
+investigation, and incident response activities
+performed during this AWS cloud security project.
+
+### 1. AWS Security Operations Dashboard
+
+#### Security Monitoring Overview
+
+![AWS Security Dashboard](Evidence/02-Splunk-Dashboard/01-AWS-Security-Dashboard-Overview.png)
+
+#### Network Security Monitoring
+
+![Network Security Monitoring](Evidence/02-Splunk-Dashboard/02-AWS-Network-Security-Monitoring.png)
+
+#### AWS Security Activity Tables
+
+![AWS Security Activity](Evidence/02-Splunk-Dashboard/03-AWS-Security-Activity-Tables.png)
+
+### 2. Evidence Repository
+
+| Evidence Category | Description | Evidence |
+|---|---|---|
+| AWS Configuration | IAM policies, permissions and security group verification | [View Evidence](Evidence/01-AWS-Configuration/) |
+| Splunk Dashboard | Security monitoring and visualization | [View Evidence](Evidence/02-Splunk-Dashboard/) |
+| Detection Rules | Security detection validation | [View Evidence](Evidence/03-Detection-Rules/) |
+| Incident Investigation | Security event analysis and investigation findings | [View Evidence](Evidence/04-Incident-Investigation/) |
+| Jira Incidents | Incident tracking and closure documentation | [View Evidence](Evidence/05-Jira-Incidents/) |
+
+### 3. Security and Privacy
+
+- Sensitive credentials and personal information
+  are excluded or redacted from shared evidence.
+- Authorized security testing was performed
+  in a controlled AWS lab environment.
+- External network probing was investigated
+  using available VPC Flow Logs.
+- Detection alerts do not independently
+  establish successful compromise.
+
+---
